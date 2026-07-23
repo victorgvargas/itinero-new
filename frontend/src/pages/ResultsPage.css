@@ -1,0 +1,213 @@
+.results-container {
+  min-height: 100vh;
+  background: #f5f5f5;
+  padding: 20px;
+}
+
+.results-header {
+  max-width: 1200px;
+  margin: 0 auto 30px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.btn-back {
+  padding: 10px 16px;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.2s;
+}
+
+.btn-back:hover {
+  background: #f9f9f9;
+  border-color: #999;
+}
+
+.results-header h1 {
+  margin: 0;
+  font-size: 1.8rem;
+}
+
+.results-header p {
+  margin: 5px 0 0 0;
+  color: #666;
+  font-size: 0.95rem;
+}
+
+.routes-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  gap: 16px;
+}
+
+.route-card {
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s;
+}
+
+.route-card:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
+}
+
+.route-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.price-badge {
+  font-size: 1.8rem;
+  font-weight: bold;
+}
+
+.meta {
+  display: flex;
+  gap: 16px;
+  font-size: 0.95rem;
+}
+
+.meta span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.route-flights {
+  padding: 16px;
+}
+
+.flight-item {
+  margin-bottom: 16px;
+}
+
+.flight-route {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.airport {
+  text-align: center;
+  flex: 0 0 80px;
+}
+
+.airport .code {
+  font-weight: bold;
+  font-size: 1.2rem;
+  color: #333;
+}
+
+.airport .time {
+  font-size: 0.9rem;
+  color: #666;
+  margin-top: 4px;
+}
+
+.connection {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.connection .line {
+  flex: 1;
+  height: 2px;
+  background: linear-gradient(to right, #667eea, #764ba2);
+}
+
+.connection .airline {
+  font-size: 0.8rem;
+  color: #667eea;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.layover {
+  padding: 8px;
+  margin: 8px 0;
+  background: #f0f0f0;
+  border-left: 3px solid #ffa500;
+  font-size: 0.85rem;
+  color: #555;
+}
+
+.route-footer {
+  padding: 12px 16px;
+  background: #fafafa;
+  border-top: 1px solid #eee;
+  text-align: right;
+}
+
+.btn-details {
+  padding: 10px 16px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.btn-details:hover {
+  transform: translateX(4px);
+}
+
+.spinner,
+.error-box,
+.empty-box {
+  max-width: 600px;
+  margin: 100px auto;
+  padding: 40px;
+  text-align: center;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.spinner {
+  font-size: 1.2rem;
+  color: #667eea;
+}
+
+.error-box h2,
+.empty-box h2 {
+  margin: 0 0 10px 0;
+  color: #333;
+}
+
+.error-box p,
+.empty-box p {
+  margin: 0 0 20px 0;
+  color: #666;
+}
+
+.error-box button,
+.empty-box button {
+  padding: 10px 20px;
+  background: #667eea;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.error-box button:hover,
+.empty-box button:hover {
+  background: #764ba2;
+}

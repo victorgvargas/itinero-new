@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(go mod *)",
+      "Bash(chmod +x *)",
+      "Bash(cat)",
+      "Read(//tmp/**)",
+      "Bash(bash /tmp/docker_fix.sh)",
+      "Bash(bash /home/victor/Documents/Projects/itinero-new/scripts/docker-fix.sh)",
+      "Bash(go get *)",
+      "Bash(docker-compose build *)",
+      "Bash(sudo service docker start 2>&1)",
+      "Bash(docker --version)",
+      "Bash(sudo snap start docker 2>&1)",
+      "Bash(sudo docker-compose build)",
+      "Bash(sudo docker build -f backend/Dockerfile backend/)",
+      "Bash(sudo docker logs itinero-frontend)",
+      "Bash(sudo docker run -it itinero-new-frontend ls -la /build 2>&1)",
+      "Bash(npm run *)",
+      "Bash(sudo docker-compose build frontend)",
+      "Bash(git add *)",
+      "Bash(git commit -m ' *)"
+    ]
+  }
+}

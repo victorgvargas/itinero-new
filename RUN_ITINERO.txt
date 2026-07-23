@@ -1,0 +1,140 @@
+╔═══════════════════════════════════════════════════════════════════════════╗
+║                                                                           ║
+║                    ITINERO - START APPLICATION                           ║
+║                                                                           ║
+╚═══════════════════════════════════════════════════════════════════════════╝
+
+STEP 1: Fix Docker Permissions (One-time setup)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Run these commands in your terminal:
+
+  ! sudo systemctl start docker
+
+  ! sudo usermod -aG docker victor && newgrp docker
+
+Verify Docker works:
+
+  ! docker ps
+
+You should see: CONTAINER ID   IMAGE   COMMAND   CREATED   STATUS   PORTS   NAMES
+(Empty list is OK)
+
+
+STEP 2: Start Itinero
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Navigate to project:
+
+  cd /home/victor/Documents/Projects/itinero-new
+
+Start all services:
+
+  docker-compose up -d
+
+Wait 30-60 seconds for services to start
+
+
+STEP 3: Access Application
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Frontend:     http://localhost:3000
+Backend API:  http://localhost:8080/health
+Database:     localhost:5432 (postgres/postgres)
+
+
+STEP 4: Test It Works
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Check status:
+
+  docker-compose ps
+
+You should see 3 containers:
+  ✓ itinero-postgres (running)
+  ✓ itinero-backend (running)
+  ✓ itinero-frontend (running)
+
+View logs:
+
+  docker-compose logs -f
+
+Wait for message:
+  "✓ Database seeded successfully"
+  "✓ Starting server on http://localhost:8080"
+
+
+STEP 5: Search Flights
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Open browser: http://localhost:3000
+2. Enter search:
+   - From: JFK
+   - To: LAX, MIA (or any airports)
+   - Departure: Any date (7+ days from now)
+   - Preference: Cheapest (default)
+3. Click "Search Flights"
+4. View results instantly
+
+
+TROUBLESHOOTING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Issue: "permission denied" with docker
+
+  Fix: ! sudo usermod -aG docker victor && newgrp docker
+
+Issue: "Cannot connect to Docker daemon"
+
+  Fix: ! sudo systemctl start docker
+
+Issue: Services won't start
+
+  Fix: Check logs with: docker-compose logs
+
+Issue: Frontend not connecting
+
+  Fix: docker-compose restart frontend
+
+Issue: Database error
+
+  Fix: docker-compose down -v && docker-compose up -d
+
+
+COMMON COMMANDS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Start:         docker-compose up -d
+Stop:          docker-compose down
+Restart:       docker-compose restart
+View logs:     docker-compose logs -f
+Reset DB:      docker-compose down -v && docker-compose up -d
+Status:        docker-compose ps
+Or use:        make start && make verify
+
+
+QUICK VERIFICATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+After starting, run:
+
+  ! curl http://localhost:8080/health
+
+Should return: {"status":"ok","service":"itinero-api"}
+
+
+NEXT STEPS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✓ Full documentation: See README.md
+✓ Setup details: See STARTUP.md
+✓ Architecture: See BUILD_SUMMARY.md
+✓ Quick reference: See QUICK_START.txt
+✓ Project files: See INDEX.md
+
+
+═══════════════════════════════════════════════════════════════════════════
+
+                  Ready to fly? Start with Step 1! ✈️
+
+═══════════════════════════════════════════════════════════════════════════

@@ -1,0 +1,141 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║                     ITINERO - FLIGHT SEARCH ENGINE                         ║
+║                          QUICK START GUIDE                                  ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+🚀 START IN 3 COMMANDS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. cd itinero-new
+2. docker-compose up -d
+3. Open http://localhost:3000
+
+
+✨ AFTER 30 SECONDS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Frontend: http://localhost:3000          → Search flights
+Backend:  http://localhost:8080/health   → API status
+Database: localhost:5432                 → PostgreSQL
+
+
+🔍 TEST A SEARCH
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+From:        JFK
+To:          LAX, MIA  (comma-separated for multiple)
+Departure:   Dec 25, 2024 or any date 7 days from now
+Preference:  Cheapest (default, or Fastest/Balanced)
+Max Stops:   2 (1-2 recommended)
+
+Click "Search Flights" → Results appear in <1 second
+
+
+📋 COMMON COMMANDS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Start services         → docker-compose up -d
+Stop services          → docker-compose down
+View logs              → docker-compose logs -f backend
+Reset database         → docker-compose down -v && docker-compose up -d
+Rebuild services       → docker-compose build && docker-compose up -d
+Check health           → curl http://localhost:8080/health
+
+
+🛠️ AVAILABLE AIRPORTS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+US:  JFK (NY) | LAX (LA) | ORD (Chicago) | DFW (Dallas) | ATL (Atlanta)
+     MIA (Miami) | SFO (San Francisco) | SEA (Seattle)
+
+International: LHR (London) | CDG (Paris)
+
+
+📊 AIRLINES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+AA (American) | UA (United) | DL (Delta) | SW (Southwest)
+BA (British Airways) | AF (Air France) | LH (Lufthansa) | KL (KLM)
+
+
+🐛 TROUBLESHOOTING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Services won't start?
+  → docker-compose logs postgres
+  → Wait 30 seconds, try again
+
+Frontend not connecting?
+  → docker-compose logs frontend
+  → docker-compose down -v && docker-compose up -d
+
+Port already in use?
+  → Edit .env and change SERVER_PORT or use different port
+  → docker-compose restart
+
+
+📖 DOCUMENTATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+README.md         → Project overview
+STARTUP.md        → Detailed setup guide
+BUILD_SUMMARY.md  → Architecture & tech stack
+
+
+🎯 WHAT'S NEXT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Phase 1 (MVP):        ✅ COMPLETE
+  • Multi-destination search
+  • Three preference modes (cheapest/fastest/balanced)
+  • Dijkstra route optimization algorithm
+  • Beautiful UI with responsive design
+
+Phase 2 (Planned):    📋 TODO
+  • Route detail view with full itinerary
+  • Price history & trend charts
+  • Advanced filtering
+  • Price alerts
+
+Phase 3 (Future):     🔮 ROADMAP
+  • User authentication & saved searches
+  • Real-time pricing (Amadeus/Skyscanner API)
+  • Price predictions with ML
+  • Accommodation & car rental integration
+
+
+💡 API EXAMPLES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Search flights:
+
+  curl -X POST http://localhost:8080/api/v1/search \
+    -H "Content-Type: application/json" \
+    -d '{
+      "origin": "JFK",
+      "destinations": ["LAX", "MIA"],
+      "depart_date": "2024-12-25T08:00:00Z",
+      "max_stops": 2,
+      "preference_type": "cheapest",
+      "cabin_class": "economy"
+    }'
+
+
+Health check:
+
+  curl http://localhost:8080/health
+
+
+✅ SUCCESS INDICATORS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✓ docker-compose ps shows 3 containers (postgres, backend, frontend)
+✓ http://localhost:3000 loads without errors
+✓ http://localhost:8080/health returns {"status":"ok"}
+✓ Search returns results in <1 second
+✓ Results show flights with prices
+
+
+═══════════════════════════════════════════════════════════════════════════════
+                          Ready to fly! ✈️
+═══════════════════════════════════════════════════════════════════════════════
